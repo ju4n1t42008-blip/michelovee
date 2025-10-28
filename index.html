@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MICHELOVEE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* Colores clave */
+    :root {
+      --color-principal: #85120f; /* Rojo Vino Fuerte - Nuevo color */
+      --color-secundario: #4d0b09; /* Rojo más oscuro */
+      --color-acento: #ffc107; /* Amarillo/Ámbar/Dorado */
+      --color-texto-claro: white;
+      --color-texto-oscuro: #333;
+      --color-fondo-seccion: rgba(255, 255, 255, 0.95);
+      --degradado-fondo: linear-gradient(135deg, #f7f7f7, #ffd6d5); /* Fondo muy claro con toque rojo */
+      --degradado-btn: linear-gradient(45deg, var(--color-principal), var(--color-acento));
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--degradado-fondo);
+      cursor: auto;
+      position: relative;
+      color: var(--color-texto-oscuro);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--color-principal);
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header img {
+      height: 70px;
+      width: 70px; /* Ancho igual a alto para circularidad */
+      border-radius: 50%; /* Circular */
+      object-fit: cover; /* Asegura que la imagen no se corte */
+      border: 3px solid var(--color-acento);
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--color-texto-claro);
+      font-weight: 700;
+      font-size: 16px;
+      transition: color 0.3s, border-bottom 0.3s;
+      padding-bottom: 5px;
+    }
+
+    nav a:hover {
+      color: var(--color-acento);
+      border-bottom: 2px solid var(--color-acento);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 70px;
+      margin: 40px 0;
+      color: var(--color-secundario);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      font-weight: 900;
+    }
+
+    .banner {
+      height: 350px;
+      background-image: url('michelada-banner.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background-color: var(--color-principal); /* Color de respaldo */
+    }
+
+    .banner::before { /* Overlay sutil para mejorar legibilidad del texto */
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .titulo-banner {
+      text-align: center;
+      color: var(--color-texto-claro);
+      z-index: 1;
+    }
+
+    .titulo-banner .principal {
+      font-size: 4.5em;
+      font-weight: 900;
+      text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8), 1px 1px 0 var(--color-acento);
+    }
+
+    .titulo-banner .subtitulo {
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: var(--color-acento);
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .seccion {
+      padding: 60px 40px;
+      background: var(--color-fondo-seccion);
+      border-radius: 12px;
+      margin: 40px auto;
+      max-width: 1200px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--color-principal);
+    }
+
+    h2 {
+      font-size: 42px;
+      color: var(--color-secundario);
+      border-bottom: 3px solid var(--color-acento);
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+      font-weight: 900;
+    }
+
+    h3 {
+      font-size: 30px;
+      color: var(--color-principal);
+      margin-top: 0;
+      font-weight: 700;
+    }
+
+    h4 {
+      font-size: 24px;
+      color: var(--color-texto-oscuro);
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    p, li {
+      font-size: 18px;
+      color: var(--color-texto-oscuro);
+    }
+
+    .subcontenido {
+      display: none;
+      margin-top: 25px;
+      padding: 25px;
+      background: #fff0f0; /* Tono muy claro de rojo */
+      border-radius: 10px;
+      border-left: 5px solid var(--color-principal);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .subcontenido.activo {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      background: var(--color-principal);
+      color: var(--color-texto-claro);
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    
+    button:hover {
+      background: var(--color-secundario);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Efecto Splash para botones del plan */
+    .splash-effect {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: splash 0.6s ease-out;
+    }
+
+    @keyframes splash {
+      to {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      justify-content: center;
+      gap: 30px;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .producto {
+      text-align: center;
+      text-decoration: none;
+      background: var(--color-fondo-seccion);
+      border: 3px solid var(--color-principal);
+      border-radius: 15px;
+      padding: 20px;
+      color: var(--color-texto-oscuro);
+      transition: transform 0.4s, box-shadow 0.4s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    } 
+
+    .producto:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+      border-color: var(--color-acento);
+    }
+
+    .producto img {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #eee;
+    }
+    
+    .producto p.precio {
+        font-size: 1.1em;
+        font-weight: bold;
+        color: var(--color-principal);
+        margin: 5px 0 0;
+    }
+
+    footer {
+      background: var(--color-secundario);
+      text-align: center;
+      padding: 20px;
+      color: var(--color-texto-claro);
+      font-size: 16px;
+      margin-top: 40px;
+    }
+    
+    /* Estilos para el formulario de contacto */
+    form input[type="text"],
+    form input[type="email"],
+    form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    form textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    form button[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        background: var(--color-acento);
+        color: var(--color-texto-oscuro);
+        font-weight: 700;
+        border-radius: 5px;
+    }
+    
+    form button[type="submit"]:hover {
+        background: #ffdb89;
+        transform: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+
+    /* Icono flotante de WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 25px;
+      right: 95px; /* Mover a la izquierda para hacer espacio para Instagram */
+      background-color: #25d366;
+      border-radius: 50%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+      border: 3px solid white;
+    }
+
+    .whatsapp-float img {
+      width: 35px;
+      height: 35px;
+      filter: invert(1); /* Icono blanco */
+    }
+
+    .whatsapp-float:hover {
+      background-color: #1ebd5a;
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    /* Icono flotante de Instagram (NUEVO) */
+    .instagram-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 25px;
+      right: 25px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      display: block;
+      background-image: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      transition: all 0.3s ease;
+      border: 3px solid white;
+      text-decoration: none;
+    }
+    
+    .instagram-float::before {
+      content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="white" d="M224.1 140.7c-35.3 0-64 28.7-64 64s28.7 64 64 64s64-28.7 64-64s-28.7-64-64-64zm82.7 0c0-11-9-20-20-20h-82.7c-11 0-20 9-20 20v82.7c0 11 9 20 20 20h82.7c11 0 20-9 20-20v-82.7zm-20 62.7c0 1.1-.9 2-2 2h-40c-1.1 0-2-.9-2-2v-40c0-1.1.9-2 2-2h40c1.1 0 2 .9 2 2v40zm128.8-135.1c-2.4-8.8-12-19.1-23.7-20.7-32.8-4.4-131-4.4-131-4.4S158.4 46.8 125.6 51.2C113.9 52.8 104.3 63.1 101.9 71.9c-4.4 32.8-4.4 131-4.4 131s0 98.2 4.4 131c2.4 8.8 12 19.1 23.7 20.7 32.8 4.4 131 4.4 131 4.4s98.2 0 131-4.4c11.7-1.6 21.3-11.9 23.7-20.7 4.4-32.8 4.4-131 4.4-131s0-98.2-4.4-131zm-24.7 131c0 82.7-64 149.7-143.3 149.7S7.8 357.5 7.8 274.8s64-149.7 143.3-149.7S291.9 192.1 291.9 274.8zm-131-209.1c0 82.7-64 149.7-143.3 149.7S-135.2 357.5-135.2 274.8s64-149.7 143.3-149.7S160.9 65.7 160.9 274.8z"/></svg>');
+      display: block;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: scale(0.6);
+    }
+
+    .instagram-float:hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+    
+    @media (max-width: 768px) {
+        h1 { font-size: 50px; }
+        .titulo-banner .principal { font-size: 3em; }
+        .seccion { padding: 40px 20px; margin: 20px auto; }
+        h2 { font-size: 32px; }
+        nav a { margin: 0 5px; font-size: 14px; }
+        header { padding: 10px 15px; }
+        .whatsapp-float { width: 50px; height: 50px; bottom: 15px; right: 80px; }
+        .instagram-float { width: 50px; height: 50px; bottom: 15px; right: 15px; }
+        .whatsapp-float img { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo_michelovee.jpg" alt="Logo Michelovee">
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#plan">Plan Estratégico</a>
+      <a href="#logistica">Logística</a>
+      <a href="#productos">Productos</a>
+      <a href="#carrito">Carrito</a>
+      <a href="#layout">Tienda Física</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+   
+  <div class="banner">
+    <div class="titulo-banner">
+      <div class="principal">MICHELOVEE</div>
+      <div class="subtitulo">¡El antojo que te mueve, la michelada que te envuelve!</div>
+    </div>
+  </div>
+  
+  <h1>MICHELOVEE - La Michelada Premium</h1>
+
+  <section id="inicio" class="seccion">
+    <h2>Inicio</h2>
+    <button onclick="mostrarSub('historia', ['historia','nombre'])">Nuestra Historia</button>
+    <button onclick="mostrarSub('nombre', ['historia','nombre'])">Razón del Nombre</button>
+    <div id="historia" class="subcontenido">
+      <h3>Nuestra Historia</h3>
+      <p>En 2024, MICHELOVEE se formó con unos socios iniciales, idealizada entonces para un proyecto de grado técnico de bachiller enfocado en un producto con intenciones distintas a las actuales. Sin embargo, en 2025, esos socios cambiaron. Con esta reestructuración, la visión de la empresa también giró radicalmente, transformándose en lo que hoy se conoce como MICHELOVEE: una empresa dedicada a las micheladas.</p>
+    </div>
+    <div id="nombre" class="subcontenido">
+      <h3>Razón del Nombre</h3>
+      <p>El nombre MICHELOVEE proviene de la combinación de "michelada" y el sufijo "ovee", una forma lúdica de "love" (amor). Esta fusión busca evocar la pasión y el deleite que la bebida genera, haciendo de cada sorbo una experiencia que enamora.</p>
+    </div>
+  </section>
+
+  <section id="plan" class="seccion">
+    <h2>Plan Estratégico</h2>
+    <button onclick="mostrarSub('mision', ['mision','vision','objetivo','objetivos']); splashEffect(event)">Misión</button>
+    <button onclick="mostrarSub('vision', ['mision','vision','objetivo','objetivos']); splashEffect(event)">Visión</button>
+    <button onclick="mostrarSub('objetivo', ['mision','vision','objetivo','objetivos']); splashEffect(event)">Objetivo Principal</button>
+    <button onclick="mostrarSub('objetivos', ['mision','vision','objetivo','objetivos']); splashEffect(event)">Objetivos Especificos</button>
+    <div id="mision" class="subcontenido">
+      <h3>Misión</h3>
+      <p>En MICHELOVEE nos dedicamos a satisfacer los gustos y deseos de nuestros clientes a través de micheladas únicas, elaboradas con una cuidada selección de frutas naturales y presentadas en versiones con y sin alcohol, pensadas para todos los mayores de 16 años.
+      Nos apasiona ofrecer experiencias refrescantes, inclusivas y seguras, que combinan sabor, creatividad y calidad, fomentando así momentos únicos para compartir y disfrutar.</p>
+    </div>
+    <div id="vision" class="subcontenido">
+      <h3>Visión</h3>
+      <p>MICHELOVEE busca ser reconocida nacionalmente como una marca innovadora y confiable en micheladas artesanales para todos los gustos. En los próximos años, aspira a expandirse con nuevas sedes en diferentes ciudades, manteniendo su esencia de sabor auténtico, atención cercana y frescura. La meta es ser parte de cada celebración, llevando sus bebidas a quienes buscan algo diferente. A largo plazo, se enfocará en generar valor para clientes, equipo y la comunidad de Chía, dejando una impresión perdurable en el paladar.</p>
+    </div>
+    <div id="objetivo" class="subcontenido">
+      <h3>Objetivo Principal</h3>
+      <p>Desarrollar y posicionar la empresa Michelovee en el mercado local mediante la producción y comercialización de micheladas con y sin alcohol, en variedad de sabores frutales y combinaciones innovadoras, con el fin de satisfacer las necesidades y gustos de consumidores diversos, fomentar el consumo responsable y generar oportunidades de crecimiento económico, aportando al desarrollo de un emprendimiento sostenible.</p>
+    </div>
+    <div id="objetivos" class="subcontenido">
+      <h3>Objetivos Especificos</h3>
+      <p>
+      <li>Conocer las preferencias de micheladas en mayores de 16 años mediante encuestas y degustaciones en los primeros tres meses</li>
+      <li>Establecer acuerdos con proveedores locales de frutas y alcohol en un mes para asegurar costos y abastecimiento.</li>
+      <li>Posicionar la marca digital y presencialmente, buscando un 30% de crecimiento en seguidores y clientes en seis meses.</li>
+      <li>Implementar y capacitar en un mes un protocolo de venta que garantice la restricción de edad para bebidas alcohólicas.</li>
+      <li>Evaluar trimestralmente productos y satisfacción del cliente para realizar ajustes oportunos.</li>
+      </p>
+    </div>
+  </section>
+
+  <section id="logistica" class="seccion">
+    <h2>Procesos Logísticos</h2>
+    <button onclick="mostrarSub('envios', ['envios','tiempos','politicas','faq'])">Tipos de Envío</button>
+    <button onclick="mostrarSub('tiempos', ['envios','tiempos','politicas','faq'])">Tiempos de Entrega</button>
+    <button onclick="mostrarSub('politicas', ['envios','tiempos','politicas','faq'])">Política de Devoluciones</button>
+    <button onclick="mostrarSub('faq', ['envios','tiempos','politicas','faq'])">Preguntas Frecuentes</button>
+    <div id="envios" class="subcontenido">
+      <h3>Tipos de Envío</h3>
+      <p>
+      <li><strong>Entrega a Domicilio Propia:</strong> Reparto directo con equipo y vehículos propios.</li>
+      <li><strong>Plataformas de Delivery:</strong> Uso de apps de terceros como Rappi</li>
+      <li><strong>Recogida en Punto Físico (Pick-up):</strong> El cliente recoge su pedido en el local.</li>
+      <li><strong>Envíos Programados para Eventos:</strong> Entregas coordinadas para pedidos grandes.</li>
+      <li><strong>Mensajería Especializada:</strong> Transporte refrigerado para distancias mayores o fuera de la ciudad.</li>
+      </p>
+    </div>
+    <div id="tiempos" class="subcontenido">
+      <h3>Tiempos de Entrega</h3>
+      <p>
+      <li><strong>Pedidos Digitales (Plataformas/Web):</strong> Usualmente 30-60 minutos, dependiendo de la distancia y la demanda del momento.</li>
+      <li><strong>Entrega a Domicilio Propia:</strong> Tiempos controlados de 20-45 minutos en el área de cobertura principal.</li>
+      <li><strong>Recogida en Punto Físico (Pick-up):</strong> Listo para recoger en 10-20 minutos tras la confirmación del pedido.</li>
+      <li><strong>Envíos Programados (Eventos/Grandes Pedidos):</strong> Acordado previamente con el cliente, garantizando puntualidad para la ocasión.</li>
+      <li><strong>Mensajería Especializada (Larga Distancia):</strong> Días hábiles (1-3 días), dependiendo del destino y servicio de transporte.</li>
+      </p>
+    </div>
+    <div id="politicas" class="subcontenido">
+      <h3>Política de Devolución y Reembolso</h3>
+      <p>Al ser productos alimenticios preparados, las devoluciones se aceptan solo por <strong>calidad defectuosa o error en el pedido</strong>, contactándonos <strong>inmediatamente (máximo 15 minutos después de la entrega)</strong> con evidencia (foto/video). Ofrecemos <strong>reemplazo o reembolso total</strong> en estos casos. Las cancelaciones son posibles <strong>solo antes de la preparación o envío.</strong> No hay devoluciones por cambio de opinión, insatisfacción subjetiva con el sabor, consumo parcial o falta de empaque original. Tu satisfacción y la frescura son nuestra prioridad.</p>
+    </div>
+    <div id="faq" class="subcontenido">
+      <h3>Preguntas Frecuentes</h3>
+      <ul>
+        <li><strong>¿Desde dónde despachan los pedidos?</strong> Desde nuestra sede en Chía, Cundinamarca.</li>
+        <li><strong>¿Cómo mantienen la frescura de las micheladas?</strong> Usamos envases sellados y empaques térmicos para mantenerlas frías.</li>
+        <li><strong>¿Cuál es su zona de cobertura local?</strong>Principalmente el municipio de Chía y zonas aledañas.</li>
+        <li><strong>¿Cómo rastreo mi pedido?</strong> Si usaste plataforma, en su app. Para pedidos propios, te informamos vía WhatsApp sobre el estado.</li>
+        <li><strong>¿Puedo modificar mi pedido?</strong> Depende de la preparación; contáctanos inmediatamente para ver si es posible antes de que se envíe.</li>
+        <li><strong>¿Qué hago si mi dirección de entrega es incorrecta?</strong> Contáctanos cuanto antes. Intentaremos corregirla, pero si el pedido ya está en ruta, podría haber costos adicionales o retrasos.</li>
+        <li><strong>¿Manejan pedidos grandes para eventos?</strong> Sí, aceptamos pedidos para eventos. Contáctanos con antelación para coordinar la logística y el tiempo de entrega.</li>
+      </ul>
+    </div>
+  </section>
+
+    <section id="productos" class="seccion">
+    <h2 style="text-align:center;">Nuestros Productos Estrella</h2>
+    <div class="productos-grid">
+      <a class="producto" href="manguya_mix.html" id="maracumango_mix">
+        <img src="manguyamix.jpg" alt="Maracumango Mix">
+        <h4>Maracumango Mix</h4>
+        <p class="precio">$4.000</p>
+      </a>
+      <a class="producto" href="tropimaracumango.html" id="tropimaracumango_grande">
+        <img src="tropimaracumango.jpg" alt="Tropimaracumango">
+        <h4>Tropimaracumango </h4>
+        <p class="precio">$5.000</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="carrito" class="seccion">
+    <h2>Carrito de Compras</h2>
+    <button onclick="window.location.href='carrito_michelovee.html'">Ir al carrito</button>
+  </section>
+
+  <section id="layout" class="seccion">
+    <h2>Layout Tienda Física</h2>
+    <p>Contaremos con vitrinas coloridas, zonas de degustación y ambientes tropicales inspirados en sabores. ¡Un espacio vibrante que refleja el sabor de nuestras micheladas!</p>
+  </section>
+
+  <section id="contacto" class="seccion">
+    <h2>Contáctanos</h2>
+    <form>
+      <input type="text" placeholder="Tu nombre" required><br>
+      <input type="email" placeholder="Tu correo" required><br>
+      <textarea placeholder="Escribe tu mensaje..."></textarea><br>
+      <button type="submit">Enviar Mensaje</button>
+    </form>
+  </section>
+
+   <footer>
+    <p>&copy; 2025 MICHELOVEE - Todos los derechos reservados</p>
+  </footer>
+  
+  <a href="https://wa.me/573102362581" target="_blank" class="whatsapp-float" title="Chatea con nosotros">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" />
+  </a>
+  
+  <a href="https://www.instagram.com/michelovee_3?igsh=MXVzdmM1YmJrcDViMQ==" target="_blank" class="instagram-float" title="Síguenos en Instagram">
+  </a>
+  
+  <script>
+    function mostrarSub(idMostrar, todos) {
+      todos.forEach(id => {
+        const seccion = document.getElementById(id);
+        if (seccion) {
+          if (id === idMostrar) {
+            seccion.classList.add("activo");
+          } else {
+            seccion.classList.remove("activo");
+          }
+        }
+      });
+    }
+
+    function splashEffect(event) {
+        const button = event.currentTarget;
+        const rect = button.getBoundingClientRect();
+        
+        // Calcular la posición del click dentro del botón
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        
+        const splash = document.createElement('span');
+        splash.classList.add('splash-effect');
+        splash.style.left = `${x}px`;
+        splash.style.top = `${y}px`;
+        
+        // Remover cualquier splash anterior y añadir el nuevo
+        const existingSplash = button.querySelector('.splash-effect');
+        if (existingSplash) {
+            existingSplash.remove();
+        }
+        button.appendChild(splash);
+        
+        // Eliminar el elemento después de la animación
+        splash.addEventListener('animationend', () => {
+            splash.remove();
+        });
+    }
+
+    // Añadir el efecto splash a todos los botones del Plan Estratégico
+    document.querySelectorAll('#plan button').forEach(button => {
+        button.onclick = function(event) {
+            const idMostrar = button.getAttribute('onclick').match(/'([^']*)'/)[1];
+            const todos = ['mision','vision','objetivo','objetivos'];
+            mostrarSub(idMostrar, todos);
+            splashEffect(event);
+        };
+    });
+    
+     // Añadir efecto splash a botones de logística
+     document.querySelectorAll('#logistica button').forEach(button => {
+        button.onclick = function(event) {
+            const idMostrar = button.getAttribute('onclick').match(/'([^']*)'/)[1];
+            const todos = ['envios','tiempos','politicas','faq'];
+            mostrarSub(idMostrar, todos);
+            splashEffect(event);
+        };
+    });
+    
+  </script>
+</body>
+</html>

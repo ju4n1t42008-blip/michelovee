@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manguya Mix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* Colores clave del index.html */
+    :root {
+      --color-principal: #85120f; /* Rojo Vino Fuerte */
+      --color-secundario: #4d0b09; /* Rojo más oscuro */
+      --color-acento: #ffc107; /* Amarillo/Ámbar/Dorado */
+      --color-texto-claro: white;
+      --color-texto-oscuro: #333;
+      --color-fondo-seccion: rgba(255, 255, 255, 0.95);
+      --degradado-fondo: linear-gradient(135deg, #f7f7f7, #ffd6d5); /* Fondo muy claro con toque rojo */
+      --degradado-btn: linear-gradient(45deg, var(--color-principal), var(--color-acento));
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--degradado-fondo);
+      color: var(--color-texto-oscuro);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 61px;
+      margin: 20px 0;
+      color: var(--color-secundario);
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      font-weight: 900;
+    }
+    
+    h3 {
+      font-size: 30px;
+      color: var(--color-principal);
+      margin-top: 0;
+      font-weight: 700;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      background: var(--color-fondo-seccion);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      border-top: 5px solid var(--color-principal);
+    }
+
+    .container img {
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    p, li {
+      font-size: 18px;
+      color: var(--color-texto-oscuro);
+    }
+
+    a {
+      color: var(--color-texto-claro);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-weight: bold;
+      background-image: var(--degradado-btn);
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .price-tag {
+      font-size: 32px;
+      margin: 20px 0;
+      font-weight: 900;
+      color: var(--color-principal); /* Utilizando el color principal para el precio */
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 12px 25px;
+      background: var(--color-principal);
+      color: var(--color-texto-claro);
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background: var(--color-secundario);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+        h1 { font-size: 45px; }
+        .container { padding: 20px; margin: 20px auto; }
+        .price-tag { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Volver a Inicio</a> <div class="container">
+    <img src="manguyamix.jpg" alt="Manguyamix" />
+    <div class="info">
+      <h1>Manguya Mix</h1>
+      <h3>Maracumango básico</h3>
+      <p>
+        Sumérgete en nuestra Delicia Tropical Tajín, una explosión de sabores que combina la dulzura vibrante del mango con la acidez exótica de la maracuyá, todo mezclado con la chispeante efervescencia de Sprite. Cada vaso se prepara con bordes cubiertos de picante Tajín y decorado con una rodaja de limón, mientras que el interior ofrece trozos frescos de mango y maracuyá, culminando con un toque sutil de sal y pimienta para una experiencia refrescante y memorable que deleitará tus sentidos.
+      </p>
+     <div class="price-tag">$4.000 COP</div>  <button onclick="window.location.href='carrito_michelovee.html'">Ver carrito</button>
+      <button id="agregar">Agregar al carrito</button>
+</div>
+
+<script>
+  const producto = {
+    id: "manguya",
+    nombre: "Manguyamix",
+    precio: 4000,
+    img: "manguyamix.jpg"
+  };
+
+  document.getElementById("agregar").addEventListener("click", () => {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.push(producto);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Michelovee agregado al carrito!");
+  });
+</script>
+
+</body>
+</html>

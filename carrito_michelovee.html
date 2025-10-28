@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrito de Compras - Michelovee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* Colores clave del index.html */
+    :root {
+      --color-principal: #85120f; /* Rojo Vino Fuerte */
+      --color-secundario: #4d0b09; /* Rojo más oscuro */
+      --color-acento: #ffc107; /* Amarillo/Ámbar/Dorado */
+      --color-texto-claro: white;
+      --color-texto-oscuro: #333;
+      --color-fondo-seccion: rgba(255, 255, 255, 0.95);
+      --degradado-fondo: linear-gradient(135deg, #f7f7f7, #ffd6d5); /* Fondo muy claro con toque rojo */
+      --degradado-btn: linear-gradient(45deg, var(--color-principal), var(--color-acento));
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--degradado-fondo);
+      padding: 20px;
+      margin: 0;
+      color: var(--color-texto-oscuro);
+    }
+    h1, h2 {
+      text-align: center;
+      color: var(--color-secundario);
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      font-weight: 900;
+    }
+    h1 {
+        font-size: 42px;
+        margin-top: 40px;
+        border-bottom: 3px solid var(--color-acento);
+        padding-bottom: 10px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .producto {
+      background: var(--color-fondo-seccion);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      cursor: pointer;
+      border: 2px solid var(--color-acento);
+      transition: transform 0.3s;
+      text-decoration: none;
+      color: var(--color-texto-oscuro);
+    }
+    .producto:hover {
+        transform: translateY(-5px);
+    }
+    .producto img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .producto h3, .producto p {
+      color: var(--color-texto-oscuro);
+      margin: 5px 0;
+      font-weight: 700;
+    }
+    #carrito {
+      background: var(--color-fondo-seccion);
+      margin-top: 20px;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      border-top: 5px solid var(--color-principal);
+    }
+    .item-carrito {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--color-principal);
+      padding: 15px 0;
+    }
+    .item-carrito img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      margin-right: 15px;
+      border-radius: 4px;
+    }
+    .item-info {
+      flex-grow: 1;
+    }
+    .btn-eliminar {
+      background-color: var(--color-principal);
+      color: var(--color-texto-claro);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-eliminar:hover {
+      background-color: var(--color-secundario);
+    }
+    #total {
+      font-weight: 900;
+      text-align: right;
+      margin-top: 15px;
+      font-size: 24px;
+      color: var(--color-principal);
+    }
+    .acciones {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 25px;
+      gap: 15px;
+    }
+    .acciones button {
+      padding: 12px 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      background: var(--color-principal);
+      color: var(--color-texto-claro);
+      flex: 1;
+      min-width: 150px;
+      transition: all 0.3s ease;
+    }
+    .acciones button:hover {
+      background: var(--color-secundario);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div id="carrito">
+  <h2>Carrito de Compras</h2>
+  <div id="items-carrito">
+    <p>El carrito está vacío.</p>
+  </div>
+  <div id="total">Total: $0.00</div>
+  <div class="acciones">
+    <button id="vaciar">Vaciar Carrito</button>
+    <button id="pagar">Pagar</button>
+    <button id="inicio">Volver al inicio</button>
+  </div>
+</div>
+
+<h1>Productos Disponibles</h1>
+<div class="productos" id="productos"></div>
+
+<script>
+  const productosData = [
+    { id: "manguya", nombre: "Manguyamix", precio: 4000, img: "manguyamix.jpg", url: "manguya_mix.html" },
+    { id: "tropimaracumango", nombre: "Tropimaracumango", precio: 7500, img: "tropimaracumango.jpg", url: "tropimaracumango.html" }, /* Precio corregido */
+  ];
+
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+  const productosContainer = document.getElementById('productos');
+  const itemsCarrito = document.getElementById('items-carrito');
+  const totalEl = document.getElementById('total');
+  const vaciarBtn = document.getElementById('vaciar');
+  const pagarBtn = document.getElementById('pagar');
+  const inicioBtn = document.getElementById('inicio'); // Referencia al botón de inicio
+
+  function mostrarProductos() {
+    productosData.forEach(producto => {
+      const a = document.createElement('a');
+      a.classList.add('producto');
+      a.href = producto.url;
+      a.innerHTML = `
+        <img src="${producto.img}" alt="${producto.nombre}">
+        <h3>${producto.nombre}</h3>
+        <p>$${producto.precio.toFixed(2)}</p>
+      `;
+      // a.addEventListener('click', (e) => { e.preventDefault(); window.location.href = producto.url; });
+      productosContainer.appendChild(a);
+    });
+  }
+
+  function actualizarCarrito() {
+    itemsCarrito.innerHTML = "";
+
+    if (carrito.length === 0) {
+      itemsCarrito.innerHTML = "<p>El carrito está vacío.</p>";
+      totalEl.textContent = "Total: $0.00";
+      return;
+    }
+
+    carrito.forEach((producto, index) => {
+      const div = document.createElement('div');
+      div.classList.add('item-carrito');
+      div.innerHTML = `
+        <img src="${producto.img}" alt="${producto.nombre}">
+        <div class="item-info">
+          <p><strong>${producto.nombre}</strong></p>
+          <p>$${producto.precio.toFixed(2)}</p>
+        </div>
+        <button class="btn-eliminar" data-index="${index}">Eliminar</button>
+      `;
+      itemsCarrito.appendChild(div);
+    });
+
+    const total = carrito.reduce((sum, p) => sum + p.precio, 0);
+    totalEl.textContent = `Total: $${total.toFixed(2)}`;
+  }
+
+  function eliminarProducto(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarCarrito();
+  }
+
+  function vaciarCarrito() {
+    carrito = [];
+    localStorage.removeItem('carrito');
+    actualizarCarrito();
+  }
+
+  itemsCarrito.addEventListener('click', e => {
+    if (e.target.classList.contains('btn-eliminar')) {
+      const index = Number(e.target.getAttribute('data-index'));
+      eliminarProducto(index);
+    }
+  });
+
+  vaciarBtn.addEventListener('click', vaciarCarrito);
+
+  pagarBtn.addEventListener('click', () => {
+    if (carrito.length === 0) {
+      alert("El carrito está vacío.");
+      return;
+    }
+    window.location.href = "pago_michelovee.html";
+  });
+
+  // Modificación aquí para usar index.html
+  inicioBtn.addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  mostrarProductos();
+  actualizarCarrito();
+</script>
+
+</body>
+</html>
